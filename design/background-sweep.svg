@@ -1,0 +1,27 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 1000' preserveAspectRatio='xMidYMid slice'>
+<defs>
+<linearGradient id='base' x1='0' y1='0' x2='1' y2='1'>
+<stop offset='0' stop-color='#000003'/><stop offset='.45' stop-color='#01030F'/><stop offset='1' stop-color='#061A60'/>
+</linearGradient>
+<radialGradient id='glow' cx='.62' cy='.95' r='.75'>
+<stop offset='0' stop-color='#B4E8F2'/><stop offset='.35' stop-color='#4AAEE0'/><stop offset='.7' stop-color='#1C6CC8' stop-opacity='.6'/><stop offset='1' stop-color='#1A4FD0' stop-opacity='0'/>
+</radialGradient>
+<filter id='b40' x='-50%' y='-50%' width='200%' height='200%'><feGaussianBlur stdDeviation='40'/></filter>
+<filter id='b70' x='-50%' y='-50%' width='200%' height='200%'><feGaussianBlur stdDeviation='70'/></filter>
+<filter id='b110' x='-50%' y='-50%' width='200%' height='200%'><feGaussianBlur stdDeviation='110'/></filter>
+</defs>
+<rect width='1600' height='1000' fill='url(#base)'/>
+<!-- lower blue field: its upper edge rolls in an S-curve down to the right -->
+<path d='M-200 380 C 150 330 380 620 720 600 S 1250 640 1450 800 S 1700 980 1800 1000 L1800 1200 L-200 1200 Z' fill='#0E3FA8' filter='url(#b110)'/>
+<path d='M-200 600 C 200 540 450 780 820 760 S 1400 860 1800 1080 L1800 1200 L-200 1200 Z' fill='#1652C8' opacity='.7' filter='url(#b70)'/>
+<!-- upper-right navy band: a curling ribbon from the top edge to the right edge -->
+<path d='M420 -150 C 760 -160 980 120 1220 160 S 1600 120 1800 300 L1800 720 C 1600 560 1500 380 1240 360 S 760 160 420 -150 Z' fill='#10287E' filter='url(#b70)'/>
+<!-- lighter streak curling along the right edge of that band -->
+<path d='M1180 200 C 1350 160 1500 300 1620 280 S 1780 300 1820 340 L1820 640 C 1700 600 1640 420 1480 400 S 1260 320 1180 200 Z' fill='#2A5C9E' opacity='.7' filter='url(#b40)'/>
+<!-- dark streak between the two, bending like a brush stroke -->
+<path d='M-100 -120 C 300 40 520 340 860 380 S 1400 520 1800 800 L1800 880 C 1400 680 1100 560 820 540 S 300 300 -100 280 Z' fill='#000207' opacity='.85' filter='url(#b70)'/>
+<!-- teal-cyan glow rising from the bottom along a curved crescent -->
+<g transform='translate(0 -90)'><path d='M180 1100 C 380 900 700 800 1000 830 S 1500 780 1760 640 L1800 1150 Z' fill='url(#glow)' filter='url(#b70)'/>
+<path d='M420 1060 C 640 930 880 900 1100 910 S 1480 860 1680 760 C 1560 960 1200 1040 900 1080 Z' fill='#7FD0EC' opacity='.55' filter='url(#b40)'/>
+<path d='M760 1040 C 900 970 1050 960 1200 950 S 1420 920 1520 880 C 1420 1010 1100 1060 760 1040 Z' fill='#C4F0F6' opacity='.45' filter='url(#b40)'/></g>
+</svg>
