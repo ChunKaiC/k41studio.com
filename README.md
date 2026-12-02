@@ -9,8 +9,57 @@ Personal portfolio website, built to learn Angular, TypeScript on AWS Lambda, an
 | About Me | Static |
 | Experience | Static |
 | Contact | Static |
-| Hobbies | Static |
+| Hobbies | Static. Designed but left out of the site for now: no nav tab links to it. |
 | Aquarium | Dynamic: visitors upload a photo of a fish they caught, and it swims around the screen. Fish persist. |
+
+## Visual style
+
+Work in progress. The wireframes are on the "Portfolio Sketches" Design canvas, and the style will be locked down later.
+
+- **Tried: forest palette** (from a second reference the user supplied). Hex values are estimated from the image:
+
+  | Name | Hex | Used for |
+  | --- | --- | --- |
+  | Iron Forest | `#36504C` | Background base (with darker `#2C423F`, `#1A2624` and `#111A18`) |
+  | Slate Harbor | `#6A9394` | Background bands |
+  | Powdered Sky | `#B5CACB` | Muted text, the light glow at the bottom of the background |
+  | Rust Ember | `#C24A10` | Accent fills (primary buttons with white text, badge, timeline dot); `#E8743A`, a lighter tint, for accent text and lines so it passes 4.5:1 on the dark green; `#A9400E` for button hover |
+  | Frosted Pebble | `#DBDDD9` | Text, lightened to `#E8EAE6` for headings and body |
+  | Urban Steel | `#949494` | Form placeholder text |
+
+  Sketch notes are a soft ember `#E8A47E`, and the background glow has a warm ember touch `#D9A27F`.
+- **Tried: forest light-sweep SVG**, saved at `design/background-sweep-forest.svg`. The same S-curve shapes, recoloured to the forest palette.
+- **Tried: nautical palette** (from the user's first palette reference; hex values estimated). Hex values are estimated from the image:
+
+  | Name | Hex | Used for |
+  | --- | --- | --- |
+  | Harbor Navy | `#1C3640` | Background base (with darker `#13262E` and `#0B171C`) |
+  | Sea Cliff Blue | `#577680` | Background bands |
+  | Driftwood Gray | `#A1A9AC` | Muted text, the light glow at the bottom of the background |
+  | Signal Coral | `#E05E50` | Accent fills (primary buttons, badge, timeline dot); `#F07A6C`, a lighter tint, for accent text and lines so it passes 4.5:1 on navy |
+  | Sailcloth Cream | `#F5F1EB` | Headings and body text |
+  | Weathered Rope | `#DBC6BA` | Handwritten sketch notes, a warm highlight in the background |
+
+  Text on coral buttons is near-black navy `#0B1418`.
+- **Tried: nautical light-sweep SVG**, saved at `design/background-sweep-nautical.svg`. The same S-curve shapes as the blue sweep below, recoloured to the palette: a navy base, sea-cliff-blue bands, a driftwood glow rising from the bottom with a touch of rope.
+- **Background: blue light-sweep SVG** (current; restored after trying the nautical and forest palettes), saved at `design/background-sweep.svg`. It is drawn to match the diagonal bands in a reference image the user supplied. It's a 1600×1000 SVG of blurred shapes (`feGaussianBlur`) on a black-to-navy diagonal base, scaled with `background-size: cover` and fixed in place. Every band's edge is drawn with S-curves (cubic Béziers), so they bend like brush strokes rather than running straight. Back to front:
+  - a deep blue field (`#0E3FA8`, `#1652C8`) whose upper edge runs diagonally down to the right;
+  - a navy band (`#10287E`) sweeping from the top edge to the right edge, with a lighter steel-blue streak (`#2A5C9E`) along its right side;
+  - a near-black diagonal streak (`#000207`) separating the two;
+  - a wide teal-cyan glow rising from the bottom (`#B4E8F2` → `#4AAEE0` → `#1C6CC8`).
+
+  The boards inline it as a base64 data URI in the `.page` rule.
+- **Tried: blue light-sweep gradient**, a pure-CSS approximation of the same reference. A mesh gradient in one colour family: a diagonal `linear-gradient(150deg)` base from black (top-left) to deep navy `#06155A` (bottom-right), with radial glows on top: a bright cyan-white glow rising from the bottom (`rgba(165,230,255,.9)` fading through `rgba(56,170,240,.55)`), royal blue `rgba(37,99,235,.85)` on the left, navy `rgba(30,58,160,.75)` upper right and a softer blue band on the right edge. The dark area between them reads as a diagonal sweep of light. Blue complements the coral accent. `background-attachment: fixed`. Search terms: "dark blue gradient blur", "blue light leak background".
+- **Tried: blue-teal mesh gradient.** Blue and teal are the complements of the coral/orange accent. A deep navy-black base (`#050A14`) with layered `radial-gradient` orbs that fade to transparent: royal blue `rgba(37,99,235,.55)` top-left, teal `rgba(13,148,136,.5)` top-right, deep navy `rgba(30,58,138,.65)` bottom-right, cyan `rgba(6,182,212,.3)` bottom-left, and a faint coral glow `rgba(255,143,112,.10)` near the centre to tie it to the accent. `background-attachment: fixed`.
+- **Tried: black rustic brick wall.** A repeating SVG tile (480×168px) of near-black charcoal bricks in running bond, with some bricks slightly warm, on faint grey mortar. Two `feTurbulence` noise layers give it a grainy, worn surface. On top are a warm light from above (`rgba(255,170,120,.10)`) and a dark vignette at the edges. `background-attachment: fixed` keeps it in place while content scrolls. Search terms: "dark brick wall background", "black brick texture".
+- **Previous background: mesh gradient** (also called an aurora or blurry gradient). A near-black base (`#07070B`) with soft, blurred colour orbs drawn as layered `radial-gradient`s that fade to transparent: violet top-left, blue top-right, pink bottom-right, orange bottom-left and a faint teal in the middle. Like a macOS wallpaper.
+- **Components: glassmorphism.** Frosted, see-through panels: a translucent white fill (`rgba(255,255,255,.06)`), a thin light border (`rgba(255,255,255,.16)`), `backdrop-filter: blur(20px) saturate(160%)`, an inner top highlight and a soft drop shadow.
+- **Aquarium tank: clear glass.** No solid fill: the page background shows through, with only a faint white-to-blue tint and a light 3px `backdrop-filter` blur. A brighter rim (`rgba(255,255,255,.28)` border), soft light along the left and right edges and two diagonal glare streaks over the front. Nothing else is inside the tank except the fish, which are photo cutouts with transparent backgrounds and a soft drop shadow, not drawings. The wireframe uses sample photos from Wikimedia Commons (CC BY-SA 4.0, credited under the tank); the real site will show visitors' uploaded fish.
+- **Theme:** dark mode first. Text is white or near-white (`#F4F4F6`), and muted text is `#A1A1AA`. (The palette tries used cream `#F5F1EB` with driftwood `#A1A9AC`, and pebble `#E8EAE6` with powdered sky `#B5CACB`.)
+- **Accent: vivid coral `#FF7A45`** (current, restored; was a softer `#FF8F70`, and Signal Coral `#E05E50` and Rust Ember `#C24A10` were tried with the palettes). Used for "K41" in the logo, the selected nav tab, the sliding bar under it and the focus ring. Hover shows a faded mix of it. To make it pop on the blue background, "K41" and the selected tab have a soft coral glow (`text-shadow`), and the sliding bar is wider with a double glow. It is used sparingly elsewhere: primary buttons (coral fill, dark text, soft glow; one per view at most), "Kai" in the About me heading, the current role's "Present" date and timeline dot, the Featured badge, link and contact-row hover, field focus and every focus ring. Headings, filter pills, chips and body text stay neutral. Violet `#A78BFA`, Aqua `#5EEAD4` and Amber `#FBBF24` were also considered.
+- **Logo:** "K41" in Space Grotesk 700 (accent colour), with a smaller white "studio" on the baseline.
+
+Search terms for references: "mesh gradient dark", "aurora background", "glassmorphism dark UI".
 
 ## Architecture
 
