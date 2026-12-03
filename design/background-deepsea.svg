@@ -1,0 +1,43 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 1000' preserveAspectRatio='xMidYMid slice'>
+<defs>
+<linearGradient id='base' x1='0' y1='0' x2='.25' y2='1'>
+<stop offset='0' stop-color='#0A3448'/><stop offset='.35' stop-color='#05192B'/><stop offset='.7' stop-color='#030B18'/><stop offset='1' stop-color='#010309'/>
+</linearGradient>
+<radialGradient id='surface' cx='.55' cy='-.08' r='.7'>
+<stop offset='0' stop-color='#5FD4D9' stop-opacity='.75'/><stop offset='.35' stop-color='#1F8FA6' stop-opacity='.45'/><stop offset='1' stop-color='#0B4A66' stop-opacity='0'/>
+</radialGradient>
+<linearGradient id='ray' x1='0' y1='0' x2='0' y2='1'>
+<stop offset='0' stop-color='#9FE8EC' stop-opacity='.55'/><stop offset='1' stop-color='#9FE8EC' stop-opacity='0'/>
+</linearGradient>
+<filter id='b8' x='-50%' y='-50%' width='200%' height='200%'><feGaussianBlur stdDeviation='8'/></filter>
+<filter id='b24' x='-50%' y='-50%' width='200%' height='200%'><feGaussianBlur stdDeviation='24'/></filter>
+<filter id='b70' x='-50%' y='-50%' width='200%' height='200%'><feGaussianBlur stdDeviation='70'/></filter>
+<filter id='b120' x='-50%' y='-50%' width='200%' height='200%'><feGaussianBlur stdDeviation='120'/></filter>
+</defs>
+<rect width='1600' height='1000' fill='url(#base)'/>
+<!-- deep indigo-violet water mass, lower left -->
+<path d='M-200 560 C 150 500 420 700 640 820 S 900 1100 700 1200 L-200 1200 Z' fill='#1E1A5E' opacity='.8' filter='url(#b120)'/>
+<!-- teal-green current curling across the right -->
+<path d='M900 380 C 1150 330 1350 470 1560 430 S 1800 480 1820 520 L1820 860 C 1600 760 1420 640 1200 620 S 960 520 900 380 Z' fill='#0B5C63' opacity='.75' filter='url(#b70)'/>
+<!-- midnight-blue band through the middle -->
+<path d='M-200 300 C 200 260 520 420 860 470 S 1400 600 1800 700 L1800 820 C 1400 760 1000 680 760 640 S 200 480 -200 480 Z' fill='#0C2A6B' opacity='.7' filter='url(#b70)'/>
+<!-- sunlight from the surface -->
+<rect width='1600' height='1000' fill='url(#surface)'/>
+<!-- light shafts slanting down from the surface -->
+<g filter='url(#b24)'>
+<path d='M640 -40 L740 -40 L560 620 L470 620 Z' fill='url(#ray)' opacity='.5'/>
+<path d='M840 -40 L900 -40 L820 560 L760 560 Z' fill='url(#ray)' opacity='.4'/>
+<path d='M1000 -40 L1110 -40 L1140 700 L1030 700 Z' fill='url(#ray)' opacity='.35'/>
+<path d='M1220 -40 L1270 -40 L1400 520 L1350 520 Z' fill='url(#ray)' opacity='.3'/>
+</g>
+<!-- abyss: darkening toward the bottom -->
+<path d='M-200 860 C 300 800 800 900 1200 860 S 1700 820 1800 840 L1800 1200 L-200 1200 Z' fill='#000206' opacity='.8' filter='url(#b70)'/>
+<!-- bioluminescence: cyan sparks with a few violet ones -->
+<g filter='url(#b8)'>
+<circle cx='220' cy='760' r='7' fill='#5EF2E6' opacity='.8'/><circle cx='300' cy='820' r='4' fill='#5EF2E6' opacity='.7'/>
+<circle cx='1340' cy='840' r='6' fill='#5EF2E6' opacity='.75'/><circle cx='1420' cy='780' r='3' fill='#A9FFF6' opacity='.8'/>
+<circle cx='980' cy='900' r='5' fill='#5EF2E6' opacity='.6'/><circle cx='560' cy='930' r='4' fill='#A9FFF6' opacity='.6'/>
+<circle cx='160' cy='640' r='5' fill='#9B7CFF' opacity='.7'/><circle cx='1180' cy='940' r='6' fill='#9B7CFF' opacity='.6'/><circle cx='1500' cy='680' r='4' fill='#9B7CFF' opacity='.6'/>
+</g>
+<g filter='url(#b24)'><circle cx='250' cy='790' r='40' fill='#2FD3C8' opacity='.25'/><circle cx='1370' cy='820' r='46' fill='#2FD3C8' opacity='.2'/><circle cx='1180' cy='940' r='40' fill='#7B5CFF' opacity='.2'/></g>
+</svg>
