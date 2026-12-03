@@ -42,7 +42,14 @@ Work in progress. The wireframes are on the "Portfolio Sketches" Design canvas, 
 
   Text on coral buttons is near-black navy `#0B1418`.
 - **Tried: nautical light-sweep SVG**, saved at `design/background-sweep-nautical.svg`. The same S-curve shapes as the blue sweep below, recoloured to the palette: a navy base, sea-cliff-blue bands, a driftwood glow rising from the bottom with a touch of rope.
-- **Background: blue light-sweep SVG** (current; restored after trying the nautical and forest palettes), saved at `design/background-sweep.svg`. It is drawn to match the diagonal bands in a reference image the user supplied. It's a 1600×1000 SVG of blurred shapes (`feGaussianBlur`) on a black-to-navy diagonal base, scaled with `background-size: cover` and fixed in place. Every band's edge is drawn with S-curves (cubic Béziers), so they bend like brush strokes rather than running straight. Back to front:
+- **Background: deep sea** (current), saved at `design/background-deepsea.svg` and inlined in the boards as a base64 data URI. A 1600×1000 SVG of blurred shapes, fixed in place, lit from above like water seen from below the surface:
+  - a vertical base from dark teal `#0A3448` at the top through `#05192B` to near-black `#010309`;
+  - a surface glow at the top (`#5FD4D9` → `#1F8FA6`) with four soft light shafts slanting down (`#9FE8EC`, fading out);
+  - a midnight-blue band `#0C2A6B` across the middle, a teal-green current `#0B5C63` on the right and an indigo-violet mass `#1E1A5E` at the lower left, so it isn't all one blue;
+  - the abyss darkening at the bottom, with a few blurred bioluminescent sparks in cyan `#5EF2E6` and violet `#9B7CFF`.
+
+  The teals and cyans are the complement of the coral accent, so coral still stands out; the violet and indigo keep it from reading as one colour.
+- **Tried: blue light-sweep SVG** (the background before deep sea), saved at `design/background-sweep.svg`. It is drawn to match the diagonal bands in a reference image the user supplied. It's a 1600×1000 SVG of blurred shapes (`feGaussianBlur`) on a black-to-navy diagonal base, scaled with `background-size: cover` and fixed in place. Every band's edge is drawn with S-curves (cubic Béziers), so they bend like brush strokes rather than running straight. Back to front:
   - a deep blue field (`#0E3FA8`, `#1652C8`) whose upper edge runs diagonally down to the right;
   - a navy band (`#10287E`) sweeping from the top edge to the right edge, with a lighter steel-blue streak (`#2A5C9E`) along its right side;
   - a near-black diagonal streak (`#000207`) separating the two;
